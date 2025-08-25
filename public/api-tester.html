@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Tester - Aplikasi Data Barang</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    <style>
+        body {
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+        .endpoint-card {
+            margin-bottom: 15px;
+            border-left: 5px solid #007bff;
+        }
+        .endpoint-card.get {
+            border-left-color: #28a745;
+        }
+        .endpoint-card.post {
+            border-left-color: #fd7e14;
+        }
+        .endpoint-card.put {
+            border-left-color: #17a2b8;
+        }
+        .endpoint-card.delete {
+            border-left-color: #dc3545;
+        }
+        .method-badge {
+            width: 70px;
+            text-align: center;
+        }
+        .method-badge.get {
+            background-color: #28a745;
+        }
+        .method-badge.post {
+            background-color: #fd7e14;
+        }
+        .method-badge.put {
+            background-color: #17a2b8;
+        }
+        .method-badge.delete {
+            background-color: #dc3545;
+        }
+        pre {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .nav-tabs {
+            margin-bottom: 20px;
+        }
+        #response {
+            min-height: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center mb-4">API Tester - Aplikasi Data Barang</h1>
+        <div class="alert alert-info">
+            <strong>Perhatian!</strong> API reguler telah digantikan oleh Web API. Semua endpoint sekarang menggunakan prefix <code>/web-api/</code>
+        </div>
+        
+        <div class="tab-content" id="apiTabsContent">
+            <!-- Web API Tab -->
+            <div class="tab-pane fade show active" id="web-api" role="tabpanel" aria-labelledby="web-api-tab">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h3>Autentikasi</h3>
+                        <div class="endpoint-card post card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge method-badge post">POST</span>
+                                    <code>/web-api/register</code>
+                                    <button class="btn btn-sm btn-primary test-api" data-method="POST" data-url="/web-api/register" data-body='{"name":"User Test","email":"test@example.com","password":"password123","password_confirmation":"password123"}'>Test</button>
+                                </div>
+                                <p class="card-text">Registrasi pengguna baru</p>
+                                <pre><code>
+{
+  "name": "User Test",
+  "email": "test@example.com",
+  "password": "password123",
+  "password_confirmation": "password123"
+}
+                                </code></pre>
+                            </div>
+                        </div>
+                        
+                        <div class="endpoint-card post card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge method-badge post">POST</span>
+                                    <code>/web-api/login</code>
+                                    <button class="btn btn-sm btn-primary test-api" data-method="POST" data-url="/web-api/login" data-body='{"email":"test@example.com","password":"password123"}'>Test</button>
+                                </div>
+                                <p class="card-text">Login pengguna</p>
+                                <pre><code>
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
+                                </code></pre>
+                            </div>
+                        </div>
+                        
+                        <h3 class="mt-4">Web API Barang</h3>
+                        <div class="endpoint-card get card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge method-badge get">GET</span>
+                                    <code>/web-api/barang</code>
+                                    <button class="btn btn-sm btn-primary test-api" data-method="GET" data-url="/web-api/barang">Test</button>
+                                </div>
+                                <p class="card-text">Mendapatkan semua data barang (Web API)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="endpoint-card post card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge method-badge post">POST</span>
+                                    <code>/web-api/barang</code>
+                                    <button class="btn btn-sm btn-primary test-api" data-method="POST" data-url="/web-api/barang" data-body='{"kode_barang":"WEBTEST001","nama_barang":"Barang Test Web API","kategori_id":1,"harga_beli":10000,"harga_jual":15000,"satuan":"pcs","deskripsi":"Barang untuk testing Web API"}'>Test</button>
+                                </div>
+                                <p class="card-text">Menambahkan barang baru (Web API)</p>
+                                <pre><code>
+{
+  "kode_barang": "WEBTEST001",
+  "nama_barang": "Barang Test Web API",
+  "kategori_id": 1,
+  "harga_beli": 10000,
+  "harga_jual": 15000,
+  "satuan": "pcs",
+  "deskripsi": "Barang untuk testing Web API"
+}
+                                </code></pre>
+                            </div>
+                        </div>
+                        
+                        <div class="endpoint-card get card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge method-badge get">GET</span>
+                                    <code>/web-api/barang/{id}</code>
+                                    <button class="btn btn-sm btn-primary test-api-with-param" data-method="GET" data-url="/web-api/barang/">Test</button>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text">ID Barang</span>
+                                    <input type="text" class="form-control param-input" placeholder="Masukkan ID">
+                                </div>
+                                <p class="card-text">Mendapatkan detail barang berdasarkan ID (Web API)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="endpoint-card put card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge method-badge put">PUT</span>
+                                    <code>/web-api/barang/{id}</code>
+                                    <button class="btn btn-sm btn-primary test-api-with-param-body" data-method="PUT" data-url="/web-api/barang/" data-body='{"kode_barang":"WEBTEST001","nama_barang":"Barang Test Web API Update","kategori_id":1,"harga_beli":12000,"harga_jual":18000,"satuan":"pcs","deskripsi":"Barang untuk testing Web API (updated)"}'>Test</button>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text">ID Barang</span>
+                                    <input type="text" class="form-control param-input" placeholder="Masukkan ID">
+                                </div>
+                                <p class="card-text">Mengupdate barang berdasarkan ID (Web API)</p>
+                                <pre><code>
+{
+  "kode_barang": "WEBTEST001",
+  "nama_barang": "Barang Test Web API Update",
+  "kategori_id": 1,
+  "harga_beli": 12000,
+  "harga_jual": 18000,
+  "satuan": "pcs",
+  "deskripsi": "Barang untuk testing Web API (updated)"
+}
+                                </code></pre>
+                            </div>
+                        </div>
+                        
+                        <div class="endpoint-card delete card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge method-badge delete">DELETE</span>
+                                    <code>/web-api/barang/{id}</code>
+                                    <button class="btn btn-sm btn-primary test-api-with-param" data-method="DELETE" data-url="/web-api/barang/">Test</button>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text">ID Barang</span>
+                                    <input type="text" class="form-control param-input" placeholder="Masukkan ID">
+                                </div>
+                                <p class="card-text">Menghapus barang berdasarkan ID (Web API)</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <h3>Web API Kategori</h3>
+                        <div class="endpoint-card get card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge method-badge get">GET</span>
+                                    <code>/web-api/kategori</code>
+                                    <button class="btn btn-sm btn-primary test-api" data-method="GET" data-url="/web-api/kategori">Test</button>
+                                </div>
+                                <p class="card-text">Mendapatkan semua data kategori</p>
+                            </div>
+                        </div>
+                        
+                        <div class="endpoint-card post card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge method-badge post">POST</span>
+                                    <code>/web-api/kategori</code>
+                                    <button class="btn btn-sm btn-primary test-api" data-method="POST" data-url="/web-api/kategori" data-body='{"nama_kategori":"Kategori Test","deskripsi":"Deskripsi kategori test"}'>Test</button>
+                                </div>
+                                <p class="card-text">Menambahkan kategori baru</p>
+                                <pre><code>
+{
+  "nama_kategori": "Kategori Test",
+  "deskripsi": "Deskripsi kategori test"
+}
+                                </code></pre>
+                            </div>
+                        </div>
+                        
+                        <div class="endpoint-card get card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge method-badge get">GET</span>
+                                    <code>/web-api/kategori/{id}</code>
+                                    <button class="btn btn-sm btn-primary test-api-with-param" data-method="GET" data-url="/web-api/kategori/">Test</button>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text">ID Kategori</span>
+                                    <input type="text" class="form-control param-input" placeholder="Masukkan ID">
+                                </div>
+                                <p class="card-text">Mendapatkan detail kategori berdasarkan ID</p>
+                            </div>
+                        </div>
+                        
+                        <h3 class="mt-4">Web API Stok</h3>
+                        <div class="endpoint-card get card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge method-badge get">GET</span>
+                                    <code>/web-api/stok</code>
+                                    <button class="btn btn-sm btn-primary test-api" data-method="GET" data-url="/web-api/stok">Test</button>
+                                </div>
+                                <p class="card-text">Mendapatkan semua data stok</p>
+                            </div>
+                        </div>
+                        
+                        <div class="endpoint-card post card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge method-badge post">POST</span>
+                                    <code>/web-api/stok/masuk</code>
+                                    <button class="btn btn-sm btn-primary test-api" data-method="POST" data-url="/web-api/stok/masuk" data-body='{"barang_id":1,"jumlah":10,"keterangan":"Stok masuk via Web API test"}'>Test</button>
+                                </div>
+                                <p class="card-text">Menambahkan stok masuk</p>
+                                <pre><code>
+{
+  "barang_id": 1,
+  "jumlah": 10,
+  "keterangan": "Stok masuk via Web API test"
+}
+                                </code></pre>
+                            </div>
+                        </div>
+                        
+                        <div class="endpoint-card post card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge method-badge post">POST</span>
+                                    <code>/web-api/stok/keluar</code>
+                                    <button class="btn btn-sm btn-primary test-api" data-method="POST" data-url="/web-api/stok/keluar" data-body='{"barang_id":1,"jumlah":5,"keterangan":"Stok keluar via Web API test"}'>Test</button>
+                                </div>
+                                <p class="card-text">Menambahkan stok keluar</p>
+                                <pre><code>
+{
+  "barang_id": 1,
+  "jumlah": 5,
+  "keterangan": "Stok keluar via Web API test"
+}
+                                </code></pre>
+                            </div>
+                        </div>
+                        
+                        <h3 class="mt-4">Response</h3>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="mb-2">
+                                    <span class="badge bg-secondary" id="response-status">Status: -</span>
+                                    <span class="badge bg-secondary" id="response-time">Time: -</span>
+                                </div>
+                                <pre id="response" class="mt-3">Hasil respons API akan ditampilkan di sini...</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Test API tanpa parameter
+            document.querySelectorAll('.test-api').forEach(button => {
+                button.addEventListener('click', function() {
+                    const method = this.getAttribute('data-method');
+                    const url = this.getAttribute('data-url');
+                    const body = this.getAttribute('data-body');
+                    testApi(method, url, body);
+                });
+            });
+
+            // Test API dengan parameter
+            document.querySelectorAll('.test-api-with-param').forEach(button => {
+                button.addEventListener('click', function() {
+                    const method = this.getAttribute('data-method');
+                    const baseUrl = this.getAttribute('data-url');
+                    const paramInput = this.closest('.card-body').querySelector('.param-input');
+                    const paramValue = paramInput.value.trim();
+                    
+                    if (!paramValue) {
+                        alert('Silakan masukkan ID terlebih dahulu');
+                        return;
+                    }
+                    
+                    const url = baseUrl + paramValue;
+                    testApi(method, url);
+                });
+            });
+
+            // Test API dengan parameter dan body
+            document.querySelectorAll('.test-api-with-param-body').forEach(button => {
+                button.addEventListener('click', function() {
+                    const method = this.getAttribute('data-method');
+                    const baseUrl = this.getAttribute('data-url');
+                    let body = this.getAttribute('data-body');
+                    const paramInput = this.closest('.card-body').querySelector('.param-input');
+                    const paramValue = paramInput.value.trim();
+                    
+                    if (!paramValue) {
+                        alert('Silakan masukkan ID terlebih dahulu');
+                        return;
+                    }
+                    
+                    const url = baseUrl + paramValue;
+                    
+                    // Jika ini adalah operasi PUT, ambil data barang terlebih dahulu
+                    if (method === 'PUT') {
+                        // Tampilkan pesan loading
+                        document.getElementById('response-status').textContent = 'Status: Loading...';
+                        document.getElementById('response').textContent = 'Mengambil data barang...';
+                        
+                        // Ambil data barang terlebih dahulu
+                        fetch(baseUrl + paramValue)
+                            .then(response => response.json())
+                            .then(data => {
+                                console.log('Data barang yang akan diupdate:', data);
+                                
+                                // Jika ini adalah endpoint web-api
+                                if (baseUrl.includes('web-api')) {
+                                    // Parse body template
+                                    let bodyObj = JSON.parse(body);
+                                    
+                                    // Gunakan kode_barang yang ada
+                                    bodyObj.kode_barang = data.kode_barang || bodyObj.kode_barang;
+                                    
+                                    // Update body dengan data yang sudah dimodifikasi
+                                    body = JSON.stringify(bodyObj);
+                                    
+                                    console.log('Body yang akan dikirim:', body);
+                                    
+                                    // Lakukan operasi PUT dengan body yang sudah diupdate
+                                    testApi(method, url, body);
+                                } else {
+                                    // Untuk API reguler, gunakan body yang sudah ada
+                                    testApi(method, url, body);
+                                }
+                            })
+                            .catch(error => {
+                                console.error('Error saat mengambil data barang:', error);
+                                alert('Gagal mengambil data barang. Silakan coba lagi.');
+                            });
+                    } else {
+                        // Untuk operasi selain PUT, langsung kirim request
+                        testApi(method, url, body);
+                    }
+                });
+            });
+
+            // Fungsi untuk menguji API
+            function testApi(method, url, body = null) {
+                const startTime = new Date().getTime();
+                const options = {
+                    method: method,
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    }
+                };
+                
+                if (body && (method === 'POST' || method === 'PUT')) {
+                    // Pastikan body adalah objek JSON yang valid
+                    try {
+                        // Jika body sudah dalam bentuk string JSON, parse dulu
+                        if (typeof body === 'string') {
+                            options.body = body;
+                        } else {
+                            options.body = JSON.stringify(body);
+                        }
+                        console.log('Sending data:', options.body);
+                    } catch (e) {
+                        console.error('Error parsing JSON body:', e);
+                        document.getElementById('response-status').textContent = 'Status: Error';
+                        document.getElementById('response').textContent = 'Error parsing JSON body: ' + e.toString();
+                        return;
+                    }
+                }
+                
+                fetch(url, options)
+                    .then(response => {
+                        const endTime = new Date().getTime();
+                        const responseTime = endTime - startTime;
+                        
+                        document.getElementById('response-status').textContent = `Status: ${response.status} ${response.statusText}`;
+                        document.getElementById('response-time').textContent = `Time: ${responseTime}ms`;
+                        
+                        // Simpan status response untuk debugging
+                        console.log('Response status:', response.status);
+                        console.log('Response headers:', response.headers);
+                        
+                        return response.json().catch(() => {
+                            return { error: 'Invalid JSON response' };
+                        });
+                    })
+                    .then(data => {
+                        console.log('Response data:', data);
+                        document.getElementById('response').textContent = JSON.stringify(data, null, 2);
+                    })
+                    .catch(error => {
+                        console.error('Fetch error:', error);
+                        document.getElementById('response-status').textContent = 'Status: Error';
+                        document.getElementById('response').textContent = error.toString();
+                    });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="">
+    <title>API Test - Aplikasi Data Barang</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            padding: 20px;
+        }
+        .result-container {
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 20px;
+            min-height: 100px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="mb-4">API Test - Aplikasi Data Barang</h1>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h5>GET /api/barang (Ambil Semua Barang)</h5>
+                    </div>
+                    <div class="card-body">
+                        <button id="getBarangBtn" class="btn btn-primary">Test API</button>
+                        <div id="getBarangResult" class="result-container mt-3"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h5>POST /api/barang (Tambah Barang)</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="addBarangForm">
+                            <div class="mb-3">
+                                <label for="kode_barang" class="form-label">Kode Barang</label>
+                                <input type="text" class="form-control" id="kode_barang" value="TEST-001">
+                            </div>
+                            <div class="mb-3">
+                                <label for="nama_barang" class="form-label">Nama Barang</label>
+                                <input type="text" class="form-control" id="nama_barang" value="Barang Test API">
+                            </div>
+                            <div class="mb-3">
+                                <label for="kategori_id" class="form-label">Kategori ID</label>
+                                <input type="number" class="form-control" id="kategori_id" value="1">
+                            </div>
+                            <div class="mb-3">
+                                <label for="harga_beli" class="form-label">Harga Beli</label>
+                                <input type="number" class="form-control" id="harga_beli" value="10000">
+                            </div>
+                            <div class="mb-3">
+                                <label for="harga_jual" class="form-label">Harga Jual</label>
+                                <input type="number" class="form-control" id="harga_jual" value="15000">
+                            </div>
+                            <button type="button" id="addBarangBtn" class="btn btn-primary">Test API</button>
+                        </form>
+                        <div id="addBarangResult" class="result-container mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h5>PUT /api/barang/{id} (Edit Barang)</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="editBarangForm">
+                            <div class="mb-3">
+                                <label for="edit_id" class="form-label">ID Barang</label>
+                                <input type="number" class="form-control" id="edit_id" value="1">
+                            </div>
+                            <div class="mb-3">
+                                <label for="edit_nama_barang" class="form-label">Nama Barang Baru</label>
+                                <input type="text" class="form-control" id="edit_nama_barang" value="Barang Test Edit">
+                            </div>
+                            <div class="mb-3">
+                                <label for="edit_harga_jual" class="form-label">Harga Jual Baru</label>
+                                <input type="number" class="form-control" id="edit_harga_jual" value="20000">
+                            </div>
+                            <button type="button" id="editBarangBtn" class="btn btn-primary">Test API</button>
+                        </form>
+                        <div id="editBarangResult" class="result-container mt-3"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h5>DELETE /api/barang/{id} (Hapus Barang)</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="deleteBarangForm">
+                            <div class="mb-3">
+                                <label for="delete_id" class="form-label">ID Barang</label>
+                                <input type="number" class="form-control" id="delete_id" value="1">
+                            </div>
+                            <button type="button" id="deleteBarangBtn" class="btn btn-danger">Test API</button>
+                        </form>
+                        <div id="deleteBarangResult" class="result-container mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        
+        // Fungsi untuk menampilkan hasil API
+        function displayResult(elementId, data, isSuccess) {
+            const resultElement = document.getElementById(elementId);
+            resultElement.innerHTML = `
+                <div class="${isSuccess ? 'success' : 'error'}">
+                    <p>${isSuccess ? 'Success' : 'Error'}</p>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                </div>
+            `;
+        }
+        
+        // Inisialisasi
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Test GET /api/barang
+            document.getElementById('getBarangBtn').addEventListener('click', async function() {
+                try {
+                    const response = await fetch('/aplikasi_data_barang/public/web-api/barang', {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+                    
+                    const data = await response.json();
+                    displayResult('getBarangResult', data, response.ok);
+                } catch (error) {
+                    displayResult('getBarangResult', { error: error.message }, false);
+                }
+            });
+            
+            // Test POST /api/barang
+            document.getElementById('addBarangBtn').addEventListener('click', async function() {
+                try {
+                    const data = {
+                        kode_barang: document.getElementById('kode_barang').value,
+                        nama_barang: document.getElementById('nama_barang').value,
+                        kategori_id: document.getElementById('kategori_id').value,
+                        harga_beli: document.getElementById('harga_beli').value,
+                        harga_jual: document.getElementById('harga_jual').value,
+                        satuan: 'pcs',
+                        deskripsi: '',
+                        stok: 10
+                    };
+                    
+                    const response = await fetch('/aplikasi_data_barang/public/web-api/barang', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(data)
+                    });
+                    
+                    const responseData = await response.json();
+                    displayResult('addBarangResult', responseData, response.ok);
+                    
+                    // Jika berhasil, update ID untuk edit dan delete
+                    if (response.ok && responseData.id) {
+                        document.getElementById('edit_id').value = responseData.id;
+                        document.getElementById('delete_id').value = responseData.id;
+                    }
+                } catch (error) {
+                    displayResult('addBarangResult', { error: error.message }, false);
+                }
+            });
+            
+            // Test PUT /api/barang/{id}
+            document.getElementById('editBarangBtn').addEventListener('click', async function() {
+                try {
+                    const id = document.getElementById('edit_id').value;
+                    
+                    // Dapatkan data barang dulu
+                    const getResponse = await fetch(`/aplikasi_data_barang/public/web-api/barang/${id}`, {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+                    
+                    if (!getResponse.ok) {
+                        throw new Error('Barang tidak ditemukan');
+                    }
+                    
+                    const barang = await getResponse.json();
+                    
+                    // Update data
+                    const data = {
+                        kode_barang: barang.kode_barang,
+                        nama_barang: document.getElementById('edit_nama_barang').value,
+                        kategori_id: barang.kategori_id,
+                        harga_beli: barang.harga_beli,
+                        harga_jual: document.getElementById('edit_harga_jual').value,
+                        satuan: barang.satuan || 'pcs',
+                        deskripsi: barang.deskripsi || ''
+                    };
+                    
+                    const response = await fetch(`/aplikasi_data_barang/public/web-api/barang/${id}`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(data)
+                    });
+                    
+                    const responseData = await response.json();
+                    displayResult('editBarangResult', responseData, response.ok);
+                } catch (error) {
+                    displayResult('editBarangResult', { error: error.message }, false);
+                }
+            });
+            
+            // Test DELETE /api/barang/{id}
+            document.getElementById('deleteBarangBtn').addEventListener('click', async function() {
+                try {
+                    const id = document.getElementById('delete_id').value;
+                    
+                    const response = await fetch(`/aplikasi_data_barang/public/web-api/barang/${id}`, {
+                        method: 'DELETE',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        }
+                    });
+                    
+                    const responseData = await response.json();
+                    displayResult('deleteBarangResult', responseData, response.ok);
+                } catch (error) {
+                    displayResult('deleteBarangResult', { error: error.message }, false);
+                }
+            });
+        });
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
